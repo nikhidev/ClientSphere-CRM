@@ -1,0 +1,561 @@
+{
+  "info": {
+    "name": "ClientSphere CRM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:43980/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "activity",
+      "value": ""
+    },
+    {
+      "key": "member",
+      "value": ""
+    },
+    {
+      "key": "contact",
+      "value": ""
+    },
+    {
+      "key": "organization",
+      "value": ""
+    },
+    {
+      "key": "signature",
+      "value": ""
+    },
+    {
+      "key": "kind",
+      "value": "call"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"sales@clientsphere.test\",\"password\":\"{{demoPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Rotate session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Revoke session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Read session",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me",
+        "header": []
+      }
+    },
+    {
+      "name": "List visible team members",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/members",
+        "header": []
+      }
+    },
+    {
+      "name": "List leads",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leads",
+        "header": []
+      }
+    },
+    {
+      "name": "Read lead",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leads/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Create lead",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leads",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Taylor Example\",\"email\":\"taylor@example.test\",\"company\":\"Example Studio\",\"source\":\"referral\"}"
+        }
+      }
+    },
+    {
+      "name": "Edit lead",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/leads/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Taylor Example\",\"email\":\"taylor@example.test\"}"
+        }
+      }
+    },
+    {
+      "name": "Archive lead",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leads/{{id}}/archive",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Assign lead",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leads/{{id}}/assign",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"ownerId\":\"{{member}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Convert lead",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leads/{{id}}/convert",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Pilot\",\"amountCents\":250000,\"closeDate\":\"2027-01-15\"}"
+        }
+      }
+    },
+    {
+      "name": "List contacts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/contacts",
+        "header": []
+      }
+    },
+    {
+      "name": "Read contact",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/contacts/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Create contact",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/contacts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Taylor Example\",\"email\":\"taylor@example.test\"}"
+        }
+      }
+    },
+    {
+      "name": "Edit contact",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/contacts/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Taylor Example\",\"email\":\"taylor@example.test\"}"
+        }
+      }
+    },
+    {
+      "name": "List companies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/companies",
+        "header": []
+      }
+    },
+    {
+      "name": "Create company",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/companies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Example Studio\",\"domain\":\"example.test\"}"
+        }
+      }
+    },
+    {
+      "name": "List company relationships",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/companies/{{id}}/contacts",
+        "header": []
+      }
+    },
+    {
+      "name": "Link a contact",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/companies/{{id}}/contacts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"contactId\":\"{{contact}}\",\"title\":\"Project lead\"}"
+        }
+      }
+    },
+    {
+      "name": "List opportunities",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/opportunities",
+        "header": []
+      }
+    },
+    {
+      "name": "Create opportunity",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/opportunities",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Pilot\",\"amountCents\":250000,\"closeDate\":\"2027-01-15\"}"
+        }
+      }
+    },
+    {
+      "name": "Read opportunity",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/opportunities/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Edit open opportunity",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/opportunities/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Pilot\",\"amountCents\":300000,\"closeDate\":\"2027-01-20\"}"
+        }
+      }
+    },
+    {
+      "name": "Advance pipeline",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/opportunities/{{id}}/stage",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"next\":\"qualified\"}"
+        }
+      }
+    },
+    {
+      "name": "Share opportunity",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/opportunities/{{id}}/share",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"memberId\":\"{{member}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Read activity timeline",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/opportunities/{{id}}/activities",
+        "header": []
+      }
+    },
+    {
+      "name": "Log activity",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/opportunities/{{id}}/activities",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"kind\":\"task\",\"subject\":\"Send follow-up\"}"
+        }
+      }
+    },
+    {
+      "name": "Complete task",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/opportunities/{{id}}/activities/{{activity}}/complete",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Preview or commit CSV",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/imports",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"csvText\":\"name,email,company,source\\nTaylor,taylor@example.test,Example,website\",\"commit\":false}"
+        }
+      }
+    },
+    {
+      "name": "Read weighted sales forecast",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/forecast",
+        "header": []
+      }
+    },
+    {
+      "name": "List automation rules",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/rules",
+        "header": []
+      }
+    },
+    {
+      "name": "Create follow-up rule",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/rules",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"stage\":\"qualified\",\"minimumCents\":1000,\"subject\":\"Send follow-up\",\"delayMinutes\":60}"
+        }
+      }
+    },
+    {
+      "name": "Read job history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/jobs",
+        "header": []
+      }
+    },
+    {
+      "name": "Retry failed automation",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/jobs/{{id}}/retry",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Read audit history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/audit",
+        "header": []
+      }
+    },
+    {
+      "name": "Accept signed sandbox event",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/{{kind}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-CRM-Signature",
+            "value": "{{signature}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"eventId\":\"{{$guid}}\",\"orgId\":\"{{organization}}\",\"ownerId\":\"{{member}}\",\"data\":{\"subject\":\"Call logged\",\"opportunityId\":\"{{id}}\"}}"
+        }
+      }
+    },
+    {
+      "name": "Update company",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/companies/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Example Studio\",\n  \"domain\": \"example.test\"\n}"
+        }
+      }
+    }
+  ]
+}

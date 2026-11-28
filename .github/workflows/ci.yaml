@@ -1,0 +1,48 @@
+name: ClientSphere verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:16
+        env: {POSTGRES_DB: crm, POSTGRES_USER: crm, POSTGRES_PASSWORD: ci-example-only}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U crm" --health-interval 5s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://crm:ci-example-only@127.0.0.1:5432/crm
+      JWT_SECRET: synthetic-ci-key-never-for-deployment
+      SERVICE_KEY: synthetic-ci-service-key
+      DEMO_PASSWORD: synthetic-ci-demo-password
+      ANALYTICS_URL: http://127.0.0.1:43982
+      API_PORT: 43981
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: npm ci
+      - run: pip install -r python/requirements.txt
+      - run: python -m pytest -q python
+      - run: npm run typecheck
+      - run: npm run build
+      - run: |
+          node db/migrate.mjs
+          node db/seed.mjs
+          uvicorn main:app --app-dir python --port 43982 > /tmp/crm-intelligence.log 2>&1 &
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:43982/health
+          node --test test/api.test.mjs
+          node api/server.mjs > /tmp/crm-api.log 2>&1 &
+          cp -r .next/static .next/standalone/.next/static
+          PORT=43980 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/crm-web.log 2>&1 &
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:43980/
+          npm exec playwright install -- --with-deps chromium
+          npm run test:e2e
+      - run: npm audit --omit=dev --audit-level=high
+      - run: docker build --target api -t clientsphere-api:ci .
+      - run: docker build --target web -t clientsphere-web:ci .
+      - run: docker build -t clientsphere-intelligence:ci python

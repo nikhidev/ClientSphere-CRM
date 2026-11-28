@@ -1,0 +1,5 @@
+name,email,company,source
+Taylor Sutton,taylor@oakline.example,Oakline Studio,referral
+Robin Ellis,robin@tideway.example,Tideway Labs,event
+Taylor Sutton,taylor@oakline.example,Oakline Studio,website
+Invalid Row,not-email,Tideway Labs,event

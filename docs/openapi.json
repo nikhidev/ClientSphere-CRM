@@ -1,0 +1,976 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ClientSphere CRM",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:43980/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "crm_access"
+      }
+    }
+  },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "summary": "Sign in",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "sales@clientsphere.test",
+                "password": "{{demoPassword}}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "Rotate session",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke session",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        },
+        "security": []
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "Read session",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/members": {
+      "get": {
+        "summary": "List visible team members",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/leads": {
+      "get": {
+        "summary": "List leads",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create lead",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Taylor Example",
+                "email": "taylor@example.test",
+                "company": "Example Studio",
+                "source": "referral"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/leads/{id}": {
+      "get": {
+        "summary": "Read lead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit lead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Taylor Example",
+                "email": "taylor@example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/leads/{id}/archive": {
+      "post": {
+        "summary": "Archive lead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/leads/{id}/assign": {
+      "post": {
+        "summary": "Assign lead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ownerId": "{{member}}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/leads/{id}/convert": {
+      "post": {
+        "summary": "Convert lead",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "title": "Pilot",
+                "amountCents": 250000,
+                "closeDate": "2027-01-15"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/contacts": {
+      "get": {
+        "summary": "List contacts",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create contact",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Taylor Example",
+                "email": "taylor@example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/contacts/{id}": {
+      "get": {
+        "summary": "Read contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Taylor Example",
+                "email": "taylor@example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/companies": {
+      "get": {
+        "summary": "List companies",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create company",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "name": "Example Studio",
+                "domain": "example.test"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/companies/{id}/contacts": {
+      "get": {
+        "summary": "List company relationships",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Link a contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "contactId": "{{contact}}",
+                "title": "Project lead"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities": {
+      "get": {
+        "summary": "List opportunities",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create opportunity",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "title": "Pilot",
+                "amountCents": 250000,
+                "closeDate": "2027-01-15"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities/{id}": {
+      "get": {
+        "summary": "Read opportunity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit open opportunity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "title": "Pilot",
+                "amountCents": 300000,
+                "closeDate": "2027-01-20"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities/{id}/stage": {
+      "post": {
+        "summary": "Advance pipeline",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "next": "qualified"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities/{id}/share": {
+      "post": {
+        "summary": "Share opportunity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "memberId": "{{member}}"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities/{id}/activities": {
+      "get": {
+        "summary": "Read activity timeline",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Log activity",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "kind": "task",
+                "subject": "Send follow-up"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/opportunities/{id}/activities/{activity}/complete": {
+      "post": {
+        "summary": "Complete task",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "activity",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/imports": {
+      "post": {
+        "summary": "Preview or commit CSV",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "csvText": "name,email,company,source\nTaylor,taylor@example.test,Example,website",
+                "commit": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/forecast": {
+      "get": {
+        "summary": "Read weighted sales forecast",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/rules": {
+      "get": {
+        "summary": "List automation rules",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      },
+      "post": {
+        "summary": "Create follow-up rule",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "stage": "qualified",
+                "minimumCents": 1000,
+                "subject": "Send follow-up",
+                "delayMinutes": 60
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/jobs": {
+      "get": {
+        "summary": "Read job history",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/jobs/{id}/retry": {
+      "post": {
+        "summary": "Retry failed automation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "summary": "Read audit history",
+        "parameters": [],
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        }
+      }
+    },
+    "/webhooks/{kind}": {
+      "post": {
+        "summary": "Accept signed sandbox event",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "lead",
+                "call",
+                "email",
+                "meeting"
+              ]
+            }
+          },
+          {
+            "name": "X-CRM-Signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Epoch seconds, a dot, then lowercase hex HMAC-SHA256 over the timestamp, dot, and exact JSON request bytes."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "eventId": "{{$guid}}",
+                "orgId": "{{organization}}",
+                "ownerId": "{{member}}",
+                "data": {
+                  "subject": "Call logged",
+                  "opportunityId": "{{id}}"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Successful response or JSON error with request ID."
+          }
+        },
+        "security": []
+      }
+    },
+    "/companies/{id}": {
+      "patch": {
+        "summary": "Update company",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "domain": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "name": "Example Studio",
+                  "domain": "example.test"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Company updated"
+          },
+          "403": {
+            "description": "Manager role required"
+          },
+          "404": {
+            "description": "Company unavailable"
+          }
+        }
+      }
+    }
+  }
+}

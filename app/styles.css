@@ -1,0 +1,60 @@
+@import "tailwindcss";
+:root {font-family:system-ui,sans-serif;color:#191830;background:#f7f7fc;font-size:14px;}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+:focus-visible {outline:3px solid #7156ea;outline-offset:3px}
+.shell {display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside {background:#17152b;color:#e7e4f7;padding:27px 18px;display:flex;flex-direction:column;gap:24px}
+.brand {display:flex;align-items:center;gap:11px;font-weight:750;font-size:19px;letter-spacing:-.4px}
+.mark {display:grid;place-items:center;width:35px;height:35px;border-radius:11px;background:#7657ed;color:white;font-weight:800}
+aside small {color:#b6aecf;padding-left:9px}
+nav {display:grid;gap:5px}
+nav button {color:#bdb5d4;text-align:left;border-radius:8px;padding:10px 13px;display:flex;gap:12px;align-items:center}
+nav button:hover,nav button[aria-current] {background:#302752;color:white}
+.nav-icon {width:18px;text-align:center;color:#baa8ff}
+.profile {margin-top:auto;border-top:1px solid #413653;padding-top:16px;overflow-wrap:anywhere}
+.profile p {color:#c4bbd8;font-size:12px;margin:6px 0}
+header {background:white;border-bottom:1px solid #e8e6f2;padding:15px 28px;min-height:65px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+main {padding:28px clamp(15px,3vw,42px) 45px;min-width:0}
+h1 {font-size:clamp(26px,4vw,38px);font-weight:750;letter-spacing:-.045em;margin:0}
+h2 {font-size:18px;font-weight:700;margin:0 0 13px;letter-spacing:-.018em}
+h3 {margin:0;font-size:14px;font-weight:750}
+p {margin:0;line-height:1.5}
+.muted {color:#656278}
+.toolbar,.row {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.toolbar {margin-bottom:22px}
+.primary,.secondary,.small {padding:9px 13px;border-radius:8px;font-weight:650}
+.primary {background:#6948df;color:white}
+.secondary {border:1px solid #dfdaef;background:white;color:#403758}
+.small {background:#eee8ff;color:#5236af;padding:6px 9px}
+button:disabled {opacity:.55;cursor:wait}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:14px;margin:0 0 24px}
+.metric,.panel,.deal {background:white;border:1px solid #e7e2f2;border-radius:12px;padding:15px}
+.metric span {display:block;font-size:12px;color:#655e77}
+.metric strong {display:block;font-size:25px;letter-spacing:-.045em;margin-top:5px}
+.board {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;overflow:auto}
+.lane {background:#efedf8;border-radius:11px;padding:10px;min-width:145px;min-height:215px}
+.lane-head {display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 2px 12px;font-weight:720}
+.lane-head span {color:#645879;border-radius:20px;background:#fff;padding:2px 7px}
+.deal {display:block;text-align:left;width:100%;padding:12px;margin-bottom:8px}
+.deal:hover {border-color:#a694f0}
+.deal p {font-size:12px;margin-top:4px}
+.deal strong {display:block;margin-top:9px}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.stack {display:grid;gap:14px}
+form {display:grid;gap:11px}
+label {display:grid;gap:4px;color:#38324b;font-weight:650}
+input,textarea,select {background:white;border:1px solid #d9d3e8;border-radius:8px;padding:8px 9px;width:100%;min-width:0;color:#201932}
+textarea {min-height:90px}
+.status {border-radius:8px;background:#ede6fb;color:#3c2a6a;padding:10px 13px;margin-bottom:15px}
+.table {overflow:auto}
+table {border-collapse:collapse;width:100%;text-align:left}
+th,td {padding:10px 8px;border-bottom:1px solid #eeeaf5;vertical-align:top}
+th {color:#645e74;font-size:12px}
+.link {color:#5233b7;text-decoration:underline;text-underline-offset:2px}
+.pill {background:#eee8ff;color:#4930a4;border-radius:20px;padding:3px 8px;font-size:12px}
+.login {max-width:430px;margin:7vh auto;padding:25px 17px}
+.login .panel {padding:25px;margin-top:20px}
+.timeline {padding:10px 0;border-bottom:1px solid #eeeaf5}
+@media(max-width:980px){.board{grid-template-columns:repeat(5,160px)}}
+@media(max-width:700px){.shell{grid-template-columns:minmax(0,1fr)}aside{padding:13px;gap:10px}aside nav{display:flex;overflow:auto}nav button{white-space:nowrap}.profile,aside small{display:none}header{padding:12px 15px}main{padding:18px 12px}.board{grid-template-columns:repeat(5,152px)}}
