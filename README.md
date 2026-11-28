@@ -2,6 +2,19 @@
 
 ClientSphere is a multi-tenant sales workspace for leads, contacts, companies, opportunities, and follow-ups. It includes a five-stage pipeline, a CSV import wizard, a timeline for calls, emails, meetings and tasks, and weighted forecasts for managers.
 
+**[Submission PDF](output/pdf/ClientSphere-CRM-Submission.pdf)** · **[Architecture and ER diagrams](docs/ARCHITECTURE.md)** · **[API reference](docs/openapi.json)** · **[Assessment evidence](#assessment-evidence)**
+
+![ClientSphere sales pipeline with five seeded opportunities](docs/client-sphere-pipeline.png)
+
+## What you can do
+
+- **Sales** — convert leads, share opportunities, move deals through the pipeline, and record tasks, calls, emails, and meetings.
+- **Marketing** — preview CSV validation, review duplicates, and import eligible leads.
+- **Managers** — review team forecasts, weighted pipeline value, win rate, and sales velocity.
+- **Administrators** — configure follow-up rules, retry failed jobs, and review audit history.
+
+The stack uses Next.js, TypeScript and TanStack Query for the portal, Express and PostgreSQL for CRM operations, and FastAPI for import processing and forecasts. Docker Compose also includes a Redis-backed BullMQ worker.
+
 ## Open the local demo
 
 Open [ClientSphere](http://127.0.0.1:43980/). The seeded organization is **Northstar Studio**. For the preconfigured Windows demo, these synthetic accounts use `ClientSphereDemo2026!`.
@@ -27,7 +40,8 @@ Open [ClientSphere](http://127.0.0.1:43980/). The seeded organization is **North
 On Windows, add Node.js 20.20+, PostgreSQL 16 tools, Python 3.12 and uv to PATH. The local scripts create a dedicated PostgreSQL instance on port 55440 and keep database data, caches and the Python environment in the project directory.
 
 ```powershell
-Set-Location D:\ClientSphere
+git clone https://github.com/nikhidev/ClientSphere-CRM.git
+Set-Location .\ClientSphere-CRM
 .\scripts\setup-local.ps1
 .\scripts\start-local.ps1
 ```
@@ -63,11 +77,11 @@ The local run passed TypeScript, the production build, one PostgreSQL-backed API
 | 07 | Automation | Stage and value rules produce durable, delayed follow-ups; job history, retry and deduplicated delivery. |
 | 08 | Integrations | Signed inbound lead, call, email and meeting events and replay handling. Outbound provider connections remain. |
 | 09 | Docker | Definitions for web, API, intelligence, PostgreSQL, Redis and workers. Container execution remains to be verified. |
-| 10 | Git collaboration | Local repository and review template. Remote PR approvals, code ownership and branch protection remain. |
+| 10 | Git collaboration | GitHub repository and review template. PR approvals, code ownership and branch protection remain. |
 | 11 | CI/CD | GitHub workflow for build, tests, audit and container builds. Hosted runs, image publishing and release evidence remain. |
 | 12 | Test strategy | PostgreSQL-backed Supertest scenario, pytest and Playwright suites. Expanded component and performance coverage remains. |
 | 13 | API documentation | OpenAPI reference, Postman examples and FastAPI-generated docs. |
 | 14 | Deployment | HTTPS edge overlay, private data services and backup/restore scripts. A hosted environment, DNS and monitoring evidence remain. |
 | 15 | Incident simulation | Local incident review and regressions for duplicate imports, job retry and forecast correctness. Hosted latency drills remain. |
 
-GitHub publication is held for review. No production integrations or public deployment are represented as verified.
+Local verification is complete for the checks above. Docker runtime, external provider connections, and public deployment still require verification.
