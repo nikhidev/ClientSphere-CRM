@@ -52,6 +52,8 @@ function DealFields({deal,companies=[],contacts=[]}:{deal?:Deal;companies?:Compa
 function Portal(){
  const query=useQueryClient();
  const [tab,setTab]=useState("Pipeline"),[selected,setSelected]=useState<string|null>(null),[status,setStatus]=useState(""),[busy,setBusy]=useState(false),[search,setSearch]=useState(""),[adding,setAdding]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const registration=useData<{registrationEnabled:boolean}>("/auth/config");
  const session=useData<User>("/me"),account=session.data;
  const sales=!!account&&["sales","manager","admin"].includes(account.role);
  const write=sales||account?.role==="marketing";
@@ -66,7 +68,7 @@ function Portal(){
    setStatus("");setBusy(true);
    try{
     const result=await request<User>(path,data,method);
-    if(path==="/auth/login"){query.clear();query.setQueryData(["/me"],result);await query.invalidateQueries();}
+    if(path==="/auth/login"||path==="/auth/register"){query.clear();query.setQueryData(["/me"],result);await query.invalidateQueries();}
     else if(path==="/auth/logout"){setSelected(null);setTab("Pipeline");query.clear();query.setQueryData(["/me"],null);}
     else await query.invalidateQueries();
     setStatus(success);return true;
@@ -74,7 +76,7 @@ function Portal(){
  };
  if(session.isPending)return <main><p>Loading ClientSphere…</p></main>;
  if(!account)return <main className="login"><div className="brand"><span className="mark">C</span>ClientSphere</div><div className="panel"><h1>Sign in</h1><p className="muted">Open your sales workspace.</p>{status&&<p className="status" role="status">{status}</p>}
- <form onSubmit={formAction(action,"/auth/login",f=>({email:value(f,"email"),password:value(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/><button className="primary" disabled={busy}>Sign in</button></form></div></main>;
+ <form key={String(creating)} onSubmit={formAction(action,creating?"/auth/register":"/auth/login",f=>({email:value(f,"email"),password:value(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/>{creating&&<p>Use a password with at least 12 characters.</p>}<button className="primary" disabled={busy}>{creating?"Create account":"Sign in"}</button>{registration.data?.registrationEnabled&&<button type="button" disabled={busy} onClick={()=>{setCreating(!creating);setStatus("");}}>{creating?"Back to sign in":"Create an account"}</button>}</form></div></main>;
  const routes:[string,string][]=[["Pipeline","▥"],["Leads","◉"],["Contacts","◎"],["Companies","▦"],...(write?[["Imports","⇧"] as [string,string]]:[]),...(manager?[["Forecast","↗"] as [string,string],["Automation","◇"] as [string,string]]:[])];
  const records=(deals.data??[]).filter(d=>d.title.toLowerCase().includes(search.toLowerCase()));
  return <div className="shell">
